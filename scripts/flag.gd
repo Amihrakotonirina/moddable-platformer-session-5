@@ -1,5 +1,6 @@
 @tool
 class_name Flag
+
 extends Area2D
 
 enum FlagPosition {

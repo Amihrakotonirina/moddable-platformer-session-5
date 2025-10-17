@@ -7,6 +7,8 @@ extends Node
 ## Should you win the game by collecting coins?
 @export var win_by_collecting_coins: bool = false
 
+@export var win_by_collecting_key: bool = true
+
 # HACK: the step needs to be 0.9 for displaying a slider.
 ## How many coins to collect for winning?
 ## If zero, all the coins must be collected.[br]
@@ -71,6 +73,9 @@ func _ready():
 	if win_by_reaching_flag:
 		Global.flag_raised.connect(_on_flag_raised)
 
+	if win_by_collecting_key:
+		Global.key_collected_event.connect(_on_key_collected)
+	
 	if time_limit > 0:
 		Global.setup_timer(time_limit)
 
@@ -78,54 +83,56 @@ func _ready():
 
 
 func _on_coin_collected():
-	toggle_label_visibility(false)
 	if _check_win_conditions(flag_to_win):
 		Global.game_ended.emit(Global.Endings.WIN)
 
-
+func _on_key_collected():
+	toggle_label_visibility(false)
+	
 func _on_flag_raised(flag: Flag):
 	if _check_win_conditions(flag_to_win if flag_to_win else flag):
-		print("flag rised")
+		#print("flag rised")
 		Global.game_ended.emit(Global.Endings.WIN)
 	elif flag_to_win == null or flag == flag_to_win:
-		print("need more coins")
+		#print("need more coins")
 		# Put the ending flag back if the player hasn't satisfied conditions.
 
-		toggle_label_visibility(true)
 		flag.flag_position = Flag.FlagPosition.DOWN
 
 
-
 func _check_win_conditions(flag: Flag):
-	if not win_by_collecting_coins and not win_by_reaching_flag:
+	if not win_by_collecting_coins and not win_by_reaching_flag and not win_by_collecting_key:
 		return false
 
-	if win_by_collecting_coins and Global.coins < coins_to_win:
-		return false
+	#if win_by_collecting_coins and Global.coins < coins_to_win:
+	#	return false
 
 	if win_by_reaching_flag and flag == null:
 		return false
 
 	if win_by_reaching_flag and flag.flag_position == Flag.FlagPosition.DOWN:
 		return false
+	
+	if not Global.key_collected:
+		print('key not yet collected')
+		toggle_label_visibility(true)
+		return false
 
 	return true
 
 
 func toggle_label_visibility(show: bool) -> void:
-	var main_scene = get_tree().root.get_node("Main")
-	var hud = main_scene.get_node("HUD")
+	var current_scene = get_tree().current_scene
+	var hud = current_scene.get_node("HUD")
 	
 	if hud:
-		var label = hud.get_node("CoinNeeded")
+		var label = hud.get_node("KeyNeeded")
 		if label:
 			if show:
-				print("Label is now visible.")
 				label.show()
 			else:
-				print("Label is now hidden.")
 				label.hide()
 		else:
-			print("Label 'CoinNeeded' not found.")
+			print("Label 'KeyNeeded' not found.")
 	else:
 		print("HUD not found.")

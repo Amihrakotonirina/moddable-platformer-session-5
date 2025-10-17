@@ -1,6 +1,6 @@
 [gd_resource type="TileSet" load_steps=6 format=3 uid="uid://bmkax0b814rmy"]
 
-[ext_resource type="Texture2D" uid="uid://cnsfc4sy12ia" path="res://assets/tiles-a.png" id="1_0u6u7"]
+[ext_resource type="Texture2D" uid="uid://b3o3mc7govlr8" path="res://assets/tiles-c.png" id="1_70ihp"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_drgft"]
 tile_data = PackedInt32Array(0, 65536, 0, 65536, 0, 0, 1, 131072, 0, 65537, 0, 0, 2, 131072, 0, 65538, 0, 0, 3, 196608, 0, 65539, 0, 0)
@@ -12,7 +12,7 @@ tile_data = PackedInt32Array(0, 327680, 0, 1, 393216, 0, 2, 393216, 0, 3, 458752
 tile_data = PackedInt32Array(0, 458752, 1, 1, 393216, 2, 2, 327680, 2, 3, 524288, 1)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ov17s"]
-texture = ExtResource("1_0u6u7")
+texture = ExtResource("1_70ihp")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
 0:0/0/terrain_set = 0

@@ -101,10 +101,12 @@ texture = ExtResource("4_pk5l0")
 stretch_mode = 5
 
 [node name="PlayerTwoCaption" type="Label" parent="Start/GridContainer"]
+visible = false
 layout_mode = 2
 text = "Player Two:"
 
 [node name="PlayerTwo" type="TabContainer" parent="Start/GridContainer"]
+visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_b8smf")
 current_tab = 1
@@ -152,6 +154,12 @@ texture = ExtResource("7_idqt6")
 stretch_mode = 5
 
 [node name="Label2" type="Label" parent="Start"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.92156863, 0.2784314, 1)
+text = "Collect the key and rise the flag to win"
+
+[node name="Label3" type="Label" parent="Start"]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Press any key to start"
@@ -258,7 +266,7 @@ passby_press = true
 action = "player_1_jump"
 visibility_mode = 1
 
-[node name="CoinNeeded" type="Label" parent="."]
+[node name="KeyNeeded" type="Label" parent="."]
 unique_name_in_owner = true
 visible = false
 anchors_preset = 7
@@ -271,5 +279,6 @@ offset_top = -83.0
 offset_right = 527.5
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.92156863, 0.23921569, 1)
 theme_override_font_sizes/font_size = 60
-text = "You need more coins to rise the flag!"
+text = "You must collect the key to raise the flag!"

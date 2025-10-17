@@ -23,6 +23,7 @@ func _ready():
 	Global.coin_collected.connect(_on_coin_collected)
 	Global.game_ended.connect(_on_game_ended)
 	Global.timer_added.connect(_on_timer_added)
+	#Global.key_collected_event.connect(_on_key_collected)
 
 	Input.joy_connection_changed.connect(_on_joy_connection_changed)
 	if DisplayServer.is_touchscreen_available():
@@ -59,6 +60,9 @@ func _on_coin_collected():
 func set_collected_coins(coins: int):
 	%CollectedCoins.text = "Coins: " + str(coins)
 
+func _on_key_collected():
+	Global.collect_key()
+
 
 func _on_timer_added():
 	%TimeLeft.visible = true
@@ -76,5 +80,5 @@ func set_lives(lives: int):
 func _on_game_ended(ending: Global.Endings):
 	ending_labels[ending].visible = true
 
-func _on_show_need_coin_label():
-	%CoinNeeded.visible = true
+func _on_show_need_key_label():
+	%KeyNeeded.visible = true
