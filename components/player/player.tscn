@@ -1,11 +1,13 @@
-[gd_scene load_steps=4 format=3 uid="uid://8st4scqt06l8"]
+[gd_scene load_steps=6 format=3 uid="uid://8st4scqt06l8"]
 
 [ext_resource type="Script" uid="uid://umb21eb2y1oj" path="res://scripts/player.gd" id="1_w3ms2"]
 [ext_resource type="SpriteFrames" uid="uid://bo581k1esb50n" path="res://components/player/spriteframes-red.tres" id="2_msaml"]
+[ext_resource type="Texture2D" uid="uid://i3wswdftoi5v" path="res://assets/laserPurpleDot.png" id="3_ph1f6"]
+[ext_resource type="Script" uid="uid://ii6iban88f6f" path="res://components/player/hand.gd" id="4_wa6cj"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7x5a4"]
-radius = 31.0
-height = 92.0
+radius = 36.0
+height = 88.0
 
 [node name="Player" type="CharacterBody2D" groups=["players"]]
 collision_layer = 3
@@ -31,11 +33,19 @@ color = Color(1, 1, 0, 1)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(5, -64)
+position = Vector2(9, -2)
 sprite_frames = ExtResource("2_msaml")
-animation = &"jump_up"
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-6, -55)
+position = Vector2(-1, 1)
 shape = SubResource("CapsuleShape2D_7x5a4")
 one_way_collision = true
+
+[node name="hand" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("3_ph1f6")
+offset = Vector2(20, 0)
+script = ExtResource("4_wa6cj")
+
+[node name="bullets" type="Node2D" parent="."]

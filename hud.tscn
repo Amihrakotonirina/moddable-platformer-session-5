@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://jt80gv02u4f2"]
+[gd_scene load_steps=21 format=3 uid="uid://jt80gv02u4f2"]
 
 [ext_resource type="Script" uid="uid://bi5370kgl6xcs" path="res://scripts/hud.gd" id="1_8msyy"]
 [ext_resource type="Texture2D" uid="uid://bwt5tfdwi6444" path="res://assets/input-prompts/keyboard_arrow_left.svg" id="2_btdwd"]
@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://cunoxrlkbl8f1" path="res://assets/input-prompts/steamdeck_button_a.svg" id="7_cae44"]
 [ext_resource type="Texture2D" uid="uid://djskjyoqjltro" path="res://assets/input-prompts/keyboard_d.svg" id="7_idqt6"]
 [ext_resource type="Texture2D" uid="uid://vujn5y4v732w" path="res://assets/controls/flatDarkA.png" id="8_me7no"]
+[ext_resource type="Texture2D" uid="uid://013lwo50ugot" path="res://assets/keyYellow.png" id="12_pw7dr"]
 
 [sub_resource type="Theme" id="Theme_0yvta"]
 default_font_size = 64
@@ -159,6 +160,12 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 0.92156863, 0.2784314, 1)
 text = "Collect the key and rise the flag to win"
 
+[node name="Label4" type="Label" parent="Start"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.92156863, 0.2784314, 1)
+text = "Press \"SPACE BAR\" to fire / Shoot"
+
 [node name="Label3" type="Label" parent="Start"]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -216,9 +223,9 @@ text = "Coins: 0"
 [node name="TimeLeft" type="Label" parent="."]
 unique_name_in_owner = true
 visible = false
-offset_left = 64.0
+offset_left = 65.0
 offset_top = 40.0
-offset_right = 306.0
+offset_right = 307.0
 offset_bottom = 128.0
 theme_override_font_sizes/font_size = 64
 text = "0"
@@ -230,6 +237,17 @@ offset_top = 220.0
 offset_right = 124.0
 offset_bottom = 284.0
 texture = ExtResource("2_yyptq")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Key" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 57.0
+offset_top = 288.0
+offset_right = 121.0
+offset_bottom = 352.0
+texture = ExtResource("12_pw7dr")
 expand_mode = 1
 stretch_mode = 1
 

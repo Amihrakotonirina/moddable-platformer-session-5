@@ -1,5 +1,6 @@
-[gd_scene load_steps=17 format=4 uid="uid://yevqcce6y0oo"]
+[gd_scene load_steps=19 format=4 uid="uid://yevqcce6y0oo"]
 
+[ext_resource type="Script" uid="uid://b12do5mkfak1c" path="res://scripts/level_2.gd" id="1_lvfll"]
 [ext_resource type="PackedScene" uid="uid://cswheshouik14" path="res://rules_goals/game_logic.tscn" id="1_xbcdb"]
 [ext_resource type="PackedScene" uid="uid://jnrusvm3gric" path="res://spaces/background.tscn" id="2_s77qv"]
 [ext_resource type="PackedScene" uid="uid://dthyncc3spfks" path="res://spaces/dangerzone.tscn" id="3_5hnhx"]
@@ -14,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://dk0xon0k7ga23" path="res://components/enemy/enemy.tscn" id="11_sgm4o"]
 [ext_resource type="PackedScene" uid="uid://beuisy5yrw0bq" path="res://components/flag/flag.tscn" id="12_6r3eb"]
 [ext_resource type="Script" uid="uid://boqbxvbja884q" path="res://scripts/multiplayer_camera.gd" id="13_2pufk"]
+[ext_resource type="PackedScene" uid="uid://5h8puwjh3pti" path="res://components/sign/sign.tscn" id="15_5hnhx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5hnhx"]
 texture = ExtResource("5_s77qv")
@@ -1758,6 +1760,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_5hnhx")
 
 [node name="level2" type="Node2D"]
+script = ExtResource("1_lvfll")
 
 [node name="GameLogic" parent="." instance=ExtResource("1_xbcdb")]
 win_by_collecting_coins = true
@@ -1779,6 +1782,9 @@ tile_set = SubResource("TileSet_78pok")
 
 [node name="key" parent="." instance=ExtResource("5_lvfll")]
 position = Vector2(770, -698)
+
+[node name="Sign" parent="." groups=["signs"] instance=ExtResource("15_5hnhx")]
+position = Vector2(468, 191)
 
 [node name="Coins" type="Node2D" parent="."]
 
@@ -1959,22 +1965,22 @@ position_smoothing_enabled = true
 
 [node name="HUD" parent="." instance=ExtResource("10_wvr33")]
 
-[node name="Enemy" parent="." instance=ExtResource("11_sgm4o")]
+[node name="Enemy" parent="." groups=["enemies"] instance=ExtResource("11_sgm4o")]
 position = Vector2(1600, 704)
 
-[node name="Enemy2" parent="." instance=ExtResource("11_sgm4o")]
+[node name="Enemy2" parent="." groups=["enemies"] instance=ExtResource("11_sgm4o")]
 position = Vector2(1920, 576)
 
-[node name="Enemy3" parent="." instance=ExtResource("11_sgm4o")]
+[node name="Enemy3" parent="." groups=["enemies"] instance=ExtResource("11_sgm4o")]
 position = Vector2(4096, 960)
 
-[node name="Enemy6" parent="." instance=ExtResource("11_sgm4o")]
+[node name="Enemy6" parent="." groups=["enemies"] instance=ExtResource("11_sgm4o")]
 position = Vector2(5185, 932)
 
-[node name="Enemy4" parent="." instance=ExtResource("11_sgm4o")]
+[node name="Enemy4" parent="." groups=["enemies"] instance=ExtResource("11_sgm4o")]
 position = Vector2(4913, 276)
 
-[node name="Enemy5" parent="." instance=ExtResource("11_sgm4o")]
+[node name="Enemy5" parent="." groups=["enemies"] instance=ExtResource("11_sgm4o")]
 position = Vector2(856, -661)
 
 [node name="Flag" parent="." instance=ExtResource("12_6r3eb")]

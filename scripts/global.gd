@@ -25,6 +25,8 @@ var coins: int = 0
 
 var key_collected: bool = false
 
+var show_key: bool = false
+
 ## Stores the number of remaining lives.
 var lives: int = 0:
 	set = _set_lives
@@ -81,5 +83,8 @@ func _on_game_start():
 
 func collect_key():
 	print('key collected')
-	key_collected = true
 	key_collected_event.emit()
+	
+func show_key_sign():
+	if not show_key:
+		show_key = true

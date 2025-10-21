@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://dk0xon0k7ga23"]
+[gd_scene load_steps=12 format=3 uid="uid://dk0xon0k7ga23"]
 
 [ext_resource type="Texture2D" uid="uid://dwhi5vmkbnyk4" path="res://assets/enemy.png" id="1_57cf6"]
 [ext_resource type="Script" uid="uid://d003tgo4vrak8" path="res://components/enemy/enemy.gd" id="1_urf0o"]
+[ext_resource type="Texture2D" uid="uid://i3wswdftoi5v" path="res://assets/laserPurpleDot.png" id="3_mdji8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5r7qd"]
 atlas = ExtResource("1_57cf6")
@@ -50,6 +51,9 @@ size = Vector2(48, 78)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cepcq"]
 size = Vector2(82, 83)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xlq87"]
+size = Vector2(746.75, 317)
+
 [node name="Enemy" type="CharacterBody2D"]
 collision_layer = 8
 collision_mask = 4
@@ -59,30 +63,48 @@ script = ExtResource("1_urf0o")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(0, -64)
+position = Vector2(0, -13)
 sprite_frames = SubResource("SpriteFrames_2xpc5")
 animation = &"walk"
 autoplay = "walk"
 
 [node name="LeftRay" type="RayCast2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(-37, -3)
+position = Vector2(-37, 32)
 collision_mask = 5
 
 [node name="RightRay" type="RayCast2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(37, -3)
+position = Vector2(39, 31)
 collision_mask = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -39)
+position = Vector2(-1, 7)
 shape = SubResource("RectangleShape2D_kii40")
 
 [node name="Hitbox" type="Area2D" parent="."]
 position = Vector2(0, -106)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-position = Vector2(0, 58.5)
+position = Vector2(2, 115)
 shape = SubResource("RectangleShape2D_cepcq")
 
+[node name="hand" type="Node2D" parent="."]
+
+[node name="hand_sprite" type="Sprite2D" parent="hand"]
+position = Vector2(42, 1)
+scale = Vector2(2, 2)
+texture = ExtResource("3_mdji8")
+
+[node name="Area2D" type="Area2D" parent="hand"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hand/Area2D"]
+position = Vector2(431.625, 1.5)
+shape = SubResource("RectangleShape2D_xlq87")
+
+[node name="bullets" type="Node2D" parent="."]
+position = Vector2(0, -1)
+
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_entered" from="hand/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="hand/Area2D" to="." method="_on_area_2d_body_exited"]

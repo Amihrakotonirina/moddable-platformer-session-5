@@ -87,6 +87,14 @@ func _on_coin_collected():
 		Global.game_ended.emit(Global.Endings.WIN)
 
 func _on_key_collected():
+	Global.key_collected = true
+	Global.show_key = true
+	var hud = get_tree().current_scene.get_node("HUD")
+	if hud:
+		if Global.show_key:
+			var key = hud.get_node("Key")
+			if key:
+				key.show()
 	toggle_label_visibility(false)
 	
 func _on_flag_raised(flag: Flag):
@@ -136,3 +144,10 @@ func toggle_label_visibility(show: bool) -> void:
 			print("Label 'KeyNeeded' not found.")
 	else:
 		print("HUD not found.")
+
+func show_tip(text: String):
+	var current_scene = get_tree().current_scene
+	var tip = get_tree().current_scene.get_node("Tips")
+	
+	if tip:
+		print("tip")

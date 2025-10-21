@@ -67,6 +67,8 @@ var double_jump_armed: bool = false
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var original_position: Vector2
 
+var bullet = preload("res://components/bullet/bullet.tscn")
+
 @onready var _sprite: AnimatedSprite2D = %AnimatedSprite2D
 @onready var _initial_sprite_frames: SpriteFrames = %AnimatedSprite2D.sprite_frames
 @onready var _double_jump_particles: CPUParticles2D = %DoubleJumpParticles
@@ -207,7 +209,17 @@ func _physics_process(delta):
 		else:
 			_sprite.play("walk")
 		_sprite.flip_h = velocity.x < 0
-
+		
+		if direction == -1:
+			$hand.rotation_degrees = -180
+		else:
+			$hand.rotation_degrees = 0
+		velocity.x = direction * speed
+		
+	if Input.is_action_just_pressed("fire"):
+		var bullet_i = bullet.instantiate()
+		bullet_i.transform = $hand.transform
+		$bullets.add_child(bullet_i)
 	move_and_slide()
 
 	coyote_timer -= delta
@@ -224,3 +236,13 @@ func reset():
 func _on_lives_changed():
 	if Global.lives > 0:
 		reset()
+
+func get_type():
+	return "Player"
+
+func hit_by_bullet():
+	print("hit by bullet")
+	if Global.lives <= 0:
+		return
+	Global.lives -= 1
+	reset()

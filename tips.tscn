@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://bf04rxnhc3rmp"]
+
+[ext_resource type="Script" uid="uid://bojpp2vfo77xk" path="res://scripts/tips.gd" id="1_sp3mk"]
+
+[node name="Tips" type="CanvasLayer"]
+script = ExtResource("1_sp3mk")
+
+[node name="LabelTip" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 754.0
+offset_top = 403.0
+offset_right = 1126.0
+offset_bottom = 448.0
+theme_override_font_sizes/font_size = 32
+text = "Press \"Space bar\" to fire"
